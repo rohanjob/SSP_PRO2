@@ -159,38 +159,101 @@
     color: rgba(var(--theme-primary-rgb), 0.4);
   }
 
-  .zodiac-wheel-layer {
+  .sspp-wheel-aesthetic {
+    position: relative;
+    isolation: isolate;
+    width: min(88vw, 500px);
+    aspect-ratio: 1;
+    padding: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+  }
+
+  .sspp-wheel-aesthetic::before {
+    content: '';
     position: absolute;
-    inset: 0;
-    display: block;
+    inset: -20px;
+    z-index: -1;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0%, rgba(212, 175, 55, 0.2) 30%, transparent 60%, rgba(212, 175, 55, 0.2) 90%, transparent 100%);
+    filter: blur(20px);
+    animation: ssppSpinClockwise 15s linear infinite;
+  }
+
+  .sspp-wheel-container {
+    position: relative;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    border-radius: 50%;
+    box-shadow: 0 0 80px rgba(212, 175, 55, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .sspp-wheel-layer,
+  .sspp-wheel-glow-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
     pointer-events: none;
     user-select: none;
   }
 
-  .zodiac-wheel-layer-outer {
-    z-index: 1;
+  .sspp-wheel-layer {
+    background-size: cover;
+    background-position: center;
     transform-origin: 50% 50%;
-    animation: zodiacCounterRotate 28s linear infinite;
-    filter: drop-shadow(0 0 60px rgba(255, 197, 38, 0.65)) drop-shadow(0 0 26px rgba(255, 152, 0, 0.45));
+    background-image: url('/images/zodiac-wheel/astro_with_ss.jpg');
+  }
+
+  .sspp-wheel-layer-inner {
+    z-index: 2;
+    -webkit-mask-image: radial-gradient(black 62%, transparent 62.5%);
+    mask-image: radial-gradient(black 62%, transparent 62.5%);
+  }
+
+  .sspp-wheel-layer-outer {
+    z-index: 1;
+    background-image: url('/images/zodiac-wheel/outer-ring.png');
+    animation: ssppSpinAntiClockwise 30s linear infinite;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+    -webkit-mask-image: radial-gradient(transparent 62%, black 62.5%);
+    mask-image: radial-gradient(transparent 62%, black 62.5%);
     will-change: transform;
   }
 
-  .zodiac-wheel-layer-center {
-    z-index: 2;
-    filter: saturate(1.06) contrast(1.03);
-  }
-
-  .zodiac-wheel-layer-symbols {
+  .sspp-wheel-layer-symbols {
     z-index: 3;
-    filter: drop-shadow(0 0 30px rgba(255, 197, 38, 0.35));
+    background-image: url('/images/zodiac-wheel/symbols-ring.png');
+    animation: ssppSpinClockwise 30s linear infinite;
+    -webkit-mask-image: radial-gradient(transparent 30%, black 30.5%, black 62%, transparent 62.5%);
+    mask-image: radial-gradient(transparent 30%, black 30.5%, black 62%, transparent 62.5%);
+    will-change: transform;
   }
 
-  @keyframes zodiacCounterRotate {
+  .sspp-wheel-layer-person {
+    z-index: 4;
+    background-image: url('/images/zodiac-wheel/SSSS.png');
+    background-repeat: no-repeat;
+    background-size: 72% auto;
+    background-position: center bottom 6px;
+  }
+
+  .sspp-wheel-glow-overlay {
+    z-index: 3;
+    background: radial-gradient(circle at center, transparent 40%, rgba(212, 175, 55, 0.1) 60%, transparent 70%);
+  }
+
+
+  @keyframes ssppSpinAntiClockwise {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(-360deg); }
+  }
+
+  @keyframes ssppSpinClockwise {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
   }
 
   .whatsapp-float {

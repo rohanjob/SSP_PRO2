@@ -1,4 +1,4 @@
-import { useEffect, useRef, useMemo } from 'react';
+import { useRef, useMemo } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 
 // Sanatana Dharma sacred symbols
@@ -165,7 +165,7 @@ export default function Hero() {
 
   // Diya positions
   const diyaPositions = useMemo(() => 
-    Array.from({ length: 8 }, (_, i) => ({
+    Array.from({ length: 8 }, () => ({
       left: `${5 + Math.random() * 90}%`,
       top: `${5 + Math.random() * 85}%`,
     })),
@@ -250,6 +250,16 @@ export default function Hero() {
             <circle cx="200" cy="200" r="2" fill="rgba(255, 197, 38, 0.5)" />
           </svg>
         </div>
+        
+        {/* Person foreground clip path */}
+        <svg className="absolute w-0 h-0 overflow-hidden" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="person-foreground-clip" clipPathUnits="objectBoundingBox">
+              <path d="M .31 .57 C .23 .63 .21 .78 .25 .88 C .3 .99 .43 1 .5 .97 C .57 1 .7 .99 .75 .88 C .79 .78 .77 .63 .69 .57 C .63 .52 .59 .48 .56 .43 C .57 .37 .54 .32 .5 .32 C .46 .32 .43 .37 .44 .43 C .41 .48 .37 .52 .31 .57 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
 
         {/* Twinkling golden lights (like distant diyas) */}
         {lights.map((light, i) => (
@@ -374,84 +384,16 @@ export default function Hero() {
 
           {/* Hero Image */}
           <div className="order-1 lg:order-2 flex justify-center animate-fade-in" style={{ isolation: 'auto', mixBlendMode: 'normal' }}>
-            <div className="relative" style={{ isolation: 'auto' }}>
-              {/* Outer sacred geometry mandala */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] sm:w-[550px] sm:h-[550px] lg:w-[600px] lg:h-[600px] opacity-20">
-                <svg viewBox="0 0 200 200" className="w-full h-full animate-spin-slow" style={{ animationDuration: '40s' }}>
-                  {/* Outer circles */}
-                  <circle cx="100" cy="100" r="95" fill="none" stroke="url(#goldGrad)" strokeWidth="0.4" />
-                  <circle cx="100" cy="100" r="85" fill="none" stroke="url(#goldGrad)" strokeWidth="0.3" strokeDasharray="4 6" />
-                  <circle cx="100" cy="100" r="75" fill="none" stroke="url(#goldGrad)" strokeWidth="0.3" />
-                  {/* Sacred lines */}
-                  {Array.from({ length: 12 }).map((_, i) => (
-                    <line key={i} x1="100" y1="5" x2="100" y2="195" stroke="url(#goldGrad)" strokeWidth="0.15" transform={`rotate(${i * 30} 100 100)`} />
-                  ))}
-                  {/* Inner flower of life pattern */}
-                  {Array.from({ length: 6 }).map((_, i) => (
-                    <circle key={`flower-${i}`} cx={100 + 25 * Math.cos((i * 60 * Math.PI) / 180)} cy={100 + 25 * Math.sin((i * 60 * Math.PI) / 180)} r="25" fill="none" stroke="url(#goldGrad)" strokeWidth="0.2" />
-                  ))}
-                  <defs>
-                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#FFC526" />
-                      <stop offset="50%" stopColor="#FF9800" />
-                      <stop offset="100%" stopColor="#FFC526" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
-
-              {/* Pulsing glow layers */}
-              <div className="absolute inset-0 -m-16 bg-gradient-radial from-gold-500/15 via-saffron-500/5 to-transparent rounded-full blur-3xl animate-pulse-slow" />
-              <div className="absolute inset-0 -m-8 bg-gradient-radial from-saffron-500/10 via-transparent to-transparent rounded-full blur-2xl animate-pulse-slow" style={{ animationDelay: '1s' }} />
-
-              {/* Animated glow ring */}
-              <div className="absolute inset-0 -m-4 rounded-full animate-spin-slow" style={{ animationDuration: '8s', background: 'conic-gradient(from 0deg, transparent, rgba(255,197,38,0.3), transparent, rgba(255,152,0,0.3), transparent)' }} />
-
-              {/* Decorative dotted rings */}
-              <div className="absolute inset-0 -m-10 border border-dashed border-gold-500/15 rounded-full animate-spin-slow" style={{ animationDuration: '25s' }} />
-              <div className="absolute inset-0 -m-16 border border-dotted border-saffron-500/10 rounded-full animate-spin-slow" style={{ animationDirection: 'reverse', animationDuration: '35s' }} />
-              
-              {/* Layered zodiac wheel: outer ring rotates, symbols and center stay static */}
-              <div
-                className="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-[520px] lg:h-[520px]"
-                role="img"
-                aria-label="Astrologer Venkateswarlu zodiac wheel"
-              >
-                <img
-                  src="/images/zodiac-wheel/outer-ring.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="zodiac-wheel-layer zodiac-wheel-layer-outer"
-                />
-                <img
-                  src="/images/zodiac-wheel/center-image.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="zodiac-wheel-layer zodiac-wheel-layer-center"
-                />
-                <img
-                  src="/images/zodiac-wheel/symbols-ring.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="zodiac-wheel-layer zodiac-wheel-layer-symbols"
-                />
-              </div>
-
-              {/* Corner accent glows */}
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-3 h-3 bg-gold-400 rounded-full blur-sm animate-pulse" />
-              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-3 h-3 bg-saffron-500 rounded-full blur-sm animate-pulse" style={{ animationDelay: '1s' }} />
-              <div className="absolute top-1/2 -left-3 -translate-y-1/2 w-3 h-3 bg-gold-400 rounded-full blur-sm animate-pulse" style={{ animationDelay: '0.5s' }} />
-              <div className="absolute top-1/2 -right-3 -translate-y-1/2 w-3 h-3 bg-saffron-500 rounded-full blur-sm animate-pulse" style={{ animationDelay: '1.5s' }} />
-
-              {/* Orbiting celestial bodies */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-orbit" style={{ animationDuration: '10s' }}>
-                <span className="text-2xl drop-shadow-lg" style={{ filter: 'drop-shadow(0 0 6px rgba(255,197,38,0.6))' }}>☉</span>
-              </div>
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-orbit" style={{ animationDuration: '16s', animationDelay: '-4s' }}>
-                <span className="text-xl text-gold-300" style={{ filter: 'drop-shadow(0 0 6px rgba(255,197,38,0.5))' }}>☽</span>
-              </div>
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-orbit" style={{ animationDuration: '22s', animationDelay: '-10s' }}>
-                <span className="text-lg text-saffron-400" style={{ filter: 'drop-shadow(0 0 4px rgba(255,152,0,0.5))' }}>✦</span>
+            <div className="relative flex justify-center" style={{ isolation: 'auto' }}>
+              {/* SSpp layered zodiac wheel */}
+              <div className="sspp-wheel-aesthetic" role="img" aria-label="Astrologer Venkateswarlu zodiac wheel">
+                <div className="sspp-wheel-glow-overlay" />
+                <div className="sspp-wheel-container" aria-hidden="true">
+                  <div className="sspp-wheel-layer sspp-wheel-layer-inner" />
+                  <div className="sspp-wheel-layer sspp-wheel-layer-outer" />
+                  <div className="sspp-wheel-layer sspp-wheel-layer-symbols" />
+                  <div className="sspp-wheel-layer sspp-wheel-layer-person" />
+                </div>
               </div>
             </div>
           </div>

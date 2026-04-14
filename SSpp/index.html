@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,7 +38,7 @@
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            background-image: url('astro_with_ss.png');
+            background-image: url('astro_with_ss.jpg');
             background-size: cover;
             background-position: center;
         }
@@ -45,9 +46,10 @@
         /* 
            OUTER LAYER:
            1. Rotates anti-clockwise (-360deg).
-           2. Uses a mask to hide the center completely, only showing the outer border.
+           2. Uses the clean outer-ring image so the foreground person/mat never rotates.
         */
         .layer-outer {
+            background-image: url('outer-ring.png');
             animation: spin-anti-clockwise 30s linear infinite;
             -webkit-mask-image: radial-gradient(transparent 62%, black 62.5%);
             mask-image: radial-gradient(transparent 62%, black 62.5%);
@@ -66,16 +68,48 @@
             z-index: 2;
         }
 
+        /*
+           SYMBOLS LAYER:
+           Rotates only the zodiac symbol circle clockwise.
+        */
+        .layer-symbols {
+            background-image: url('symbols-ring.png');
+            animation: spin-clockwise 30s linear infinite;
+            -webkit-mask-image: radial-gradient(transparent 30%, black 30.5%, black 62%, transparent 62.5%);
+            mask-image: radial-gradient(transparent 30%, black 30.5%, black 62%, transparent 62.5%);
+            z-index: 3;
+        }
+
+        /*
+           STATIC FOREGROUND:
+           Keeps the seated person and yoga mat fixed while the outer wheel rotates behind it.
+        */
+        .layer-person {
+            background-image: url('SSSS.png');
+            background-size: 72% auto;
+            background-repeat: no-repeat;
+            background-position: center bottom 6px;
+            z-index: 4;
+        }
+
+        .svg-defs {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+
         /* Negative rotation for anti-clockwise movement */
         @keyframes spin-anti-clockwise {
             0% {
                 transform: rotate(0deg);
             }
+
             100% {
                 transform: rotate(-360deg);
             }
         }
-        
+
         /* Premium aesthetic wrapper */
         .aesthetic-wrapper {
             position: relative;
@@ -87,7 +121,10 @@
         .aesthetic-wrapper::before {
             content: '';
             position: absolute;
-            top: -20px; left: -20px; right: -20px; bottom: -20px;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
             border-radius: 50%;
             background: conic-gradient(from 0deg, transparent 0%, rgba(212, 175, 55, 0.2) 30%, transparent 60%, rgba(212, 175, 55, 0.2) 90%, transparent 100%);
             animation: spin-clockwise 15s linear infinite;
@@ -96,8 +133,13 @@
         }
 
         @keyframes spin-clockwise {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         /* Add a subtle glow overlay */
@@ -112,21 +154,36 @@
             pointer-events: none;
             z-index: 3;
         }
-
     </style>
 </head>
+
 <body>
+
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <clipPath id="person-foreground-clip" clipPathUnits="objectBoundingBox">
+                <path d="M .31 .57 C .23 .63 .21 .78 .25 .88 C .3 .99 .43 1 .5 .97 C .57 1 .7 .99 .75 .88 C .79 .78 .77 .63 .69 .57 C .63 .52 .59 .48 .56 .43 C .57 .37 .54 .32 .5 .32 C .46 .32 .43 .37 .44 .43 C .41 .48 .37 .52 .31 .57 Z" />
+            </clipPath>
+        </defs>
+    </svg>
 
     <div class="aesthetic-wrapper">
         <div class="glow-overlay"></div>
         <div class="wheel-container">
             <!-- Static Inner Circle -->
             <div class="wheel-layer layer-inner"></div>
-            
+
             <!-- Rotating Outer Border -->
             <div class="wheel-layer layer-outer"></div>
+
+            <!-- Rotating Zodiac Symbols -->
+            <div class="wheel-layer layer-symbols"></div>
+
+            <!-- Static person and yoga mat foreground -->
+            <div class="wheel-layer layer-person"></div>
         </div>
     </div>
 
 </body>
+
 </html>
